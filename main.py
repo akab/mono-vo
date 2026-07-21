@@ -25,10 +25,13 @@ def main() -> None:
     source = make_source(args.source)
     pipeline = VOPipeline(camera)
 
-    for i, frame in enumerate(source):
-        pipeline.process(frame)
-        if i % 50 == 0:
-            print(f"frame {i}, poses so far: {len(pipeline.trajectory.poses)}")
+    try:
+        for i, frame in enumerate(source):
+            pipeline.process(frame)
+            if i % 50 == 0:
+                print(f"frame {i}, poses so far: {len(pipeline.trajectory.poses)}")
+    except KeyboardInterrupt:
+        print("\nInterrupted -- saving trajectory so far.")
 
     pipeline.trajectory.save_csv(args.save_csv)
     pipeline.trajectory.plot(save_path=args.save_plot, show=not args.no_show)

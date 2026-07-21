@@ -37,16 +37,25 @@ class WebcamSource:
             raise RuntimeError(f"Could not open webcam device {device_id}")
 
     def __iter__(self) -> Iterator[np.ndarray]:
+        window = "mono-vo webcam (press q to stop, or Ctrl+C in the terminal)"
         try:
             while True:
                 ok, frame = self.cap.read()
                 if not ok:
                     break
-                yield cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+                gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+                yield gray
+                # cv2.waitKey only receives keypresses if an OpenCV window has
+                # focus, hence the imshow -- without it 'q' is silently ignored.
+                cv2.imshow(window, gray)
                 if cv2.waitKey(1) & 0xFF == ord("q"):
                     break
         finally:
             self.cap.release()
+            try:
+                cv2.destroyWindow(window)
+            except cv2.error:
+                pass  # window was never created, e.g. cap.read() failed immediately
 
 
 def make_source(source_arg: str) -> Optional[Iterator[np.ndarray]]:
