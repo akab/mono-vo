@@ -1,0 +1,9 @@
+# Intrinsics for KITTI odometry grayscale sequences 00-02 (cam0).
+# Source: calib.txt shipped with the KITTI odometry devkit -- verify against
+# your own downloaded sequence's calib.txt, these are quoted from memory of
+# the well-known published values and should be double-checked before you
+# trust results from them.
+fx: 718.856
+fy: 718.856
+cx: 607.1928
+cy: 185.2157

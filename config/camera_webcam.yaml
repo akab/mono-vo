@@ -1,0 +1,14 @@
+# PLACEHOLDER ONLY. fx/fy/cx/cy below are a rough guess for a generic 640x480
+# webcam (fx = fy = width in pixels is a common rough approximation, cx/cy at
+# the image center). This is good enough to see the pipeline run end-to-end,
+# but the trajectory will be geometrically wrong until you replace these with
+# a real calibration.
+#
+# To get real values: print a checkerboard, wave it in front of the webcam
+# while recording ~20-30 frames, then run cv2.calibrateCamera on the detected
+# corners (see the "Camera Calibration" row in the study doc). Overwrite the
+# four numbers below with the result.
+fx: 640.0
+fy: 640.0
+cx: 320.0
+cy: 240.0
