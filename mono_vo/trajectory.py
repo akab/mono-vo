@@ -24,6 +24,7 @@ class Trajectory:
         return np.array([T[:3, 3] for T in self.poses])
 
     def save_csv(self, path: str) -> None:
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
         with open(path, "w", newline="") as f:
             writer = csv.writer(f)
             writer.writerow(["x", "y", "z"])
